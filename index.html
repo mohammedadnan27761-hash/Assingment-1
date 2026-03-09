@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Event Registration</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+/* Animated Background */
+
+body{
+min-height:100vh;
+background: linear-gradient(270deg,#66aaea,#6dd5ed,#2193b0, rgba(2, 21, 27, 0.733));
+background-size:800% 800%;
+animation: gradientBG 15s ease infinite;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+
+@keyframes gradientBG{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+
+/* Main Container */
+
+.container{
+width:900px;
+background:rgba(255,255,255,0.9);
+border-radius:15px;
+padding:30px;
+box-shadow:0 8px 25px rgba(0,0,0,0.3);
+}
+
+/* Header */
+
+.header{
+text-align:center;
+margin-bottom:25px;
+}
+
+.header h1{
+font-size:34px;
+color:#333;
+border-bottom:3px solid #4b6cb7;
+display:inline-block;
+padding-bottom:5px;
+}
+
+.header p{
+margin-top:10px;
+color:#555;
+}
+
+/* Event Info Boxes */
+
+.info{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:10px;
+margin-bottom:25px;
+}
+
+.info div{
+background:#f0f4ff;
+padding:12px;
+border-radius:8px;
+text-align:center;
+font-size:14px;
+}
+
+/* Form Layout */
+
+form{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
+margin-bottom:25px;
+}
+
+input,select,textarea{
+padding:10px;
+border:1px solid #ccc;
+border-radius:6px;
+font-size:14px;
+}
+
+textarea{
+grid-column:span 2;
+resize:none;
+}
+
+/* Checkbox */
+
+.check{
+grid-column:span 2;
+font-size:14px;
+}
+
+/* Buttons */
+
+.buttons{
+grid-column:span 2;
+display:flex;
+gap:10px;
+}
+
+button{
+flex:1;
+padding:10px;
+border:none;
+border-radius:6px;
+cursor:pointer;
+font-weight:600;
+transition:0.3s;
+}
+
+.submit{
+background:#4b6cb7;
+color:white;
+}
+
+.reset{
+background:#ff6b6b;
+color:white;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+/* Table */
+
+table{
+width:100%;
+border-collapse:collapse;
+background:white;
+border-radius:8px;
+overflow:hidden;
+}
+
+th,td{
+padding:10px;
+border:1px solid #ddd;
+text-align:center;
+}
+
+th{
+background:#4b6cb7;
+color:white;
+}
+
+/* Footer */
+
+footer{
+text-align:center;
+margin-top:20px;
+color:#555;
+font-size:13px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+<h1>Web Development Workshop</h1>
+<p>Learn HTML, CSS and JavaScript by building real projects</p>
+</div>
+
+<!-- Event Information -->
+
+<div class="info">
+<div>📅 25 April 2026</div>
+<div>⏰ 10:00 AM – 4:00 PM</div>
+<div>📍 Mazharul Uloom College</div>
+<div>👨‍🏫 BCA Department</div>
+</div>
+
+<!-- Registration Form -->
+
+<form id="registrationForm">
+
+<input type="text" id="name" placeholder="Full Name" required>
+
+<input type="email" id="email" placeholder="Email Address" required>
+
+<input type="tel" id="phone" placeholder="Phone Number" required>
+
+<input type="date">
+
+<select id="event">
+<option>Web Development Workshop</option>
+<option>AI Seminar</option>
+<option>Cyber Security Training</option>
+</select>
+
+<select id="mode">
+<option>Online</option>
+<option>Offline</option>
+</select>
+
+<textarea placeholder="Comments or Expectations"></textarea>
+
+<label class="check">
+<input type="checkbox" required>
+I confirm that the above details are correct
+</label>
+
+<div class="buttons">
+<button type="submit" class="submit">Register</button>
+<button type="reset" class="reset">Reset</button>
+</div>
+
+</form>
+
+<!-- Participants Table -->
+
+<h2 style="margin-bottom:10px;">Registered Participants</h2>
+
+<table id="participantsTable">
+
+<tr>
+<th>Name</th>
+<th>Email</th>
+<th>Phone</th>
+<th>Event</th>
+<th>Mode</th>
+</tr>
+
+<tr>
+<td>XYZ</td>
+<td>xyz@gmail.com</td>
+<td>9876543210</td>
+<td>Web Development Workshop</td>
+<td>Offline</td>
+</tr>
+
+</table>
+
+<footer>
+
+<p>Contact Email: events@college.edu</p>
+<p>Help Desk: +91 9876543210</p>
+<p>© 2026 BCA Department</p>
+
+</footer>
+
+</div>
+
+<script>
+
+document.getElementById("registrationForm").addEventListener("submit",function(e){
+
+e.preventDefault();
+
+let name=document.getElementById("name").value;
+let email=document.getElementById("email").value;
+let phone=document.getElementById("phone").value;
+let event=document.getElementById("event").value;
+let mode=document.getElementById("mode").value;
+
+let table=document.getElementById("participantsTable");
+
+let row=table.insertRow();
+
+row.insertCell(0).innerText=name;
+row.insertCell(1).innerText=email;
+row.insertCell(2).innerText=phone;
+row.insertCell(3).innerText=event;
+row.insertCell(4).innerText=mode;
+
+alert("Registration Successful!");
+
+document.getElementById("registrationForm").reset();
+
+});
+
+</script>
+
+</body>
+</html>
